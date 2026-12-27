@@ -1,1 +1,16 @@
-# Makro
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v5
+        with: { gradle-version: '8.9' }
+      - run: unzip -o '*.zip' && gradle -p Makro assembleDebug
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Makro-apk
+          path: Makro/app/build/outputs/apk/debug/app-debug.apk
